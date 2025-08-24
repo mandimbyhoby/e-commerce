@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.min.css">
+  <link rel="stylesheet" href="styles/acide.css">
+<meta name="description" content="SportSupps - Vente de compléments alimentaires pour sportifs">
+<meta name="author" content="Ton Nom ou Entreprise">
+
+  <title>SportSupps - Compléments Alimentaires</title>
+ 
+
+  
+ 
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1 class="logo">SportSupps</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="search-container">
+        <img src="images/recherche.png" alt="Recherche" class="search-icon" id="toggleSearch">
+        <input type="text" placeholder="Recherche..." class="search-input hidden" id="searchInput">
+      </div>
+      <img src="images/utilisateur_2.png" alt="S'identifier" class="avatar-login" id="loginAvatar">
+
+      <button class="btn-cart">🛒</button>
+    </div>
+  </header>
+
+  <!-- Boîte de dialogue Connexion/Inscription -->
+  <!-- Modal Connexion -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-modal-content">
+      <span class="close-login" id="closeLogin">&times;</span>
+      <h2>Connexion</h2>
+      <form>
+        <input type="text" placeholder="Nom d'utilisateur" required>
+        <input type="password" placeholder="Mot de passe" required>
+        <button type="submit">Se connecter</button>
+      </form>
+      <p class="signup-link">Pas encore de compte ? <a href="#" id="showSignup">S'inscrire</a></p>
+    </div>
+  </div>
+
+  <!-- Modal Inscription -->
+  <div class="signup-modal" id="signupModal">
+    <div class="signup-content">
+      <span class="close-btn" id="closeSignup">&times;</span>
+      <h2>CRÉER UN COMPTE</h2>
+      <form id="signupForm">
+        <div class="row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" name="prenom" placeholder="ex: John" required>
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" name="nom" placeholder="ex: Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="ex: john.smith@mail.com" required>
+        </div>
+        <div class="form-group password-group">
+          <label>Mot de passe</label>
+          <input type="password" name="password" id="password" required>
+          <span class="toggle-password" onclick="togglePasswordVisibility('password', this)">👁️</span>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Enregistrer</button>
+          <a href="#" class="btn-link" id="showLogin">← Retour</a>
+
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section class="products-section">
+    <div class="product-grid">
+      
+      <div class="product-card">
+        <span class="badge-discount">-59%</span>
+        <img src="images/BCAA_applied-fotor-bg-remover-20250515205129.png" alt="Maltesers Hi-Protein Powder" class="product-img">
+        <h3>BCAA amino hydrate</h3>
+        <p class="brand">Applied nutrition</p>
+        <div class="stars">★★★★★</div>
+        <p class="price">
+          <span>26,39 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-bcaa">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-55%</span>
+        <img src="images/EAA_extend-fotor-bg-remover-20250515205314.png" alt="Mars Hi-Protein Powder" class="product-img">
+        <h3>EAA</h3>
+        <p class="brand">Xtend</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>26,91 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-eaa">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-20%</span>
+        <img src="images/EAA_BCAA-fotor-bg-remover-20250515205042.png" alt="100% Whey Pro" class="product-img">
+        <h3>EAA + BCAA</h3>
+        <p class="brand">Addict Sport Nutrition</p>
+        <div class="stars">☆☆☆☆☆</div>
+        <p class="price">29,90 €</p>
+        <button class="btn-add-cart" data-modal="modal-eaa-bcaa">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/citruline_nutrimuscle-fotor-bg-remover-20250515205451.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>L-citruline</h3>
+        <p class="brand">Nutrimuscle</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>15,96 € </span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-citruline">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/beta_alanine_one_raw-fotor-bg-remover-20250515205632.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>One Raw Beta Alanine</h3>
+        <p class="brand">Zoomad Labs</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>24,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-beta-alanine">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/all_amino-fotor-bg-remover-20250515205217.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>All Aminos</h3>
+        <p class="brand">Scitec nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>39,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-all-aminos">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/L-arginine_nutrimuscle-fotor-bg-remover-2025051521250.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>L-Arginine</h3>
+        <p class="brand">Nutrimuscle</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">19,95 €</span>
+          <span class="new-price">14,95 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-arginine">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/lysine_scitech-fotor-bg-remover-2025051521719.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Lysine</h3>
+        <p class="brand">Scitec Nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>13,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-lysine">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/AAKG_olimp-fotor-bg-remover-20250515211426.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>AAKG Xplode Powder</h3>
+        <p class="brand">Olimp Sport Nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>31,90 €</span>
+         
+        </p>
+        <button class="btn-add-cart" data-modal="modal-aakg-xplode">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/AAKG_appliedNutrition-fotor-bg-remover-20250515211619.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>AAKG</h3>
+        <p class="brand">Applied Nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">17,59 € </span>
+          <span class="new-price">19,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-aakg-applied">🛒Ajouter au panier</button>
+      </div>
+
+     
+  </section>
+
+  <!-- Modal acide aminé -->
+
+   <!-- BCAA amino hydrate-->
+   <div class="product-modal" id="modal-bcaa">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/BCAA_applied-fotor-bg-remover-20250515205129.png" class="modal-img" alt="BCAA amino hydrate">
+      </div>
+      <div class="modal-right">
+        <h2>BCAA amino hydrate</h2>
+        <div class="promo-banner">Applied nutrition</div>
+        <p class="product-price">Prix : <span class="dynamic-price">26,39 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>250 g</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--EAA-->
+<div class="product-modal" id="modal-eaa">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/EAA_extend-fotor-bg-remover-20250515205314.png" class="modal-img" alt="EAA">
+      </div>
+      <div class="modal-right">
+        <h2>EAA</h2>
+        <div class="promo-banner">Xtend</div>
+        <p class="product-price">Prix : <span class="dynamic-price">26,91 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>250 g</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+ <!-- EAA + BCAA -->
+
+ <div class="product-modal" id="modal-eaa-bcaa">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/EAA_BCAA-fotor-bg-remover-20250515205042.png" class="modal-img" alt="EAA + BCAA">
+      </div>
+      <div class="modal-right">
+        <h2>EAA + BCAA</h2>
+        <div class="promo-banner">Addict Sport Nutrition</div>
+        <p class="product-price">Prix : <span class="dynamic-price">29,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>250 g</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- citruline -->
+<div class="product-modal" id="modal-citruline">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/citruline_nutrimuscle-fotor-bg-remover-20250515205451.png" class="modal-img" alt="L-citruline">
+      </div>
+      <div class="modal-right">
+        <h2>L-citruline</h2>
+        <div class="promo-banner">Nutrimuscle</div>
+        <p class="product-price">Prix : <span class="dynamic-price">15,96 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>250 g</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- One Raw Beta Alanine -->
+ <div class="product-modal" id="modal-beta-alanine">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/beta_alanine_one_raw-fotor-bg-remover-20250515205632.png" class="modal-img" alt="One Raw Beta Alanine">
+      </div>
+      <div class="modal-right">
+        <h2>One Raw Beta Alanine</h2>
+        <div class="promo-banner">Zoomad Labs</div>
+        <p class="product-price">Prix : <span class="dynamic-price">24,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>250 g</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--All Aminos-->
+<div class="product-modal" id="modal-all-aminos">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/all_amino-fotor-bg-remover-20250515205217.png" class="modal-img" alt="All Aminos">
+      </div>
+      <div class="modal-right">
+        <h2>All Aminos</h2>
+        <div class="promo-banner">Scitec nutrition</div>
+        <p class="product-price">Prix : <span class="dynamic-price">39,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>250 g</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--  L-Arginine -->
+
+<div class="product-modal" id="modal-arginine">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/L-arginine_nutrimuscle-fotor-bg-remover-2025051521250.png" class="modal-img" alt="L-Arginine">
+      </div>
+      <div class="modal-right">
+        <h2>L-Arginine</h2>
+        <div class="promo-banner">Nutrimuscle</div>
+        <p class="product-price">Prix : <span class="dynamic-price">14,95 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>120 gélules</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lysine -->
+
+<div class="product-modal" id="modal-lysine">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/lysine_scitech-fotor-bg-remover-2025051521719.png" class="modal-img" alt="Lysine">
+      </div>
+      <div class="modal-right">
+        <h2>Lysine</h2>
+        <div class="promo-banner">Scitec Nutrition</div>
+        <p class="product-price">Prix : <span class="dynamic-price">13,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>90 comprimés</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+ <!--AAKG Xplode Powder -->
+ <div class="product-modal" id="modal-aakg-xplode">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/AAKG_olimp-fotor-bg-remover-20250515211426.png" class="modal-img" alt="AAKG Xplode Powder">
+      </div>
+      <div class="modal-right">
+        <h2>AAKG Xplode Powder</h2>
+        <div class="promo-banner">Olimp Sport Nutrition</div>
+        <p class="product-price">Prix : <span class="dynamic-price">31,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>300 g</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--AAKG (Applied Nutrition) -->
+<div class="product-modal" id="modal-aakg-applied">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/AAKG_appliedNutrition-fotor-bg-remover-20250515211619.png" class="modal-img" alt="AAKG">
+      </div>
+      <div class="modal-right">
+        <h2>AAKG</h2>
+        <div class="promo-banner">Applied Nutrition</div>
+        <p class="product-price">Prix : <span class="dynamic-price">19,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>120 gélules</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+ <!-- Footer -->
+ <footer class="footer">
+    <p>&copy; 2025 SportSupps - Tous droits réservés.</p>
+  </footer>  
+
+  <script src="js/script.js"></script>
+</body>
+</html>

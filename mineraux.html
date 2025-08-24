@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.min.css">
+    <link rel="stylesheet" href="styles/mineraux.css">
+    <meta name="description"
+      content="SportSupps - Vente de compléments alimentaires pour sportifs">
+    <meta name="author" content="Ton Nom ou Entreprise">
+
+    <title>SportSupps - Compléments Alimentaires</title>
+
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <h1 class="logo">SportSupps</h1>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="search-container">
+          <img src="images/recherche.png" alt="Recherche" class="search-icon"
+            id="toggleSearch">
+          <input type="text" placeholder="Recherche..."
+            class="search-input hidden" id="searchInput">
+        </div>
+        <img src="images/utilisateur_2.png" alt="S'identifier"
+          class="avatar-login" id="loginAvatar">
+
+        <button class="btn-cart">🛒</button>
+      </div>
+    </header>
+
+    <!-- Boîte de dialogue Connexion/Inscription -->
+    <!-- Modal Connexion -->
+    <div class="login-modal" id="loginModal">
+      <div class="login-modal-content">
+        <span class="close-login" id="closeLogin">&times;</span>
+        <h2>Connexion</h2>
+        <form>
+          <input type="text" placeholder="Nom d'utilisateur" required>
+          <input type="password" placeholder="Mot de passe" required>
+          <button type="submit">Se connecter</button>
+        </form>
+        <p class="signup-link">Pas encore de compte ? <a href="#"
+            id="showSignup">S'inscrire</a></p>
+      </div>
+    </div>
+
+    <!-- Modal Inscription -->
+    <div class="signup-modal" id="signupModal">
+      <div class="signup-content">
+        <span class="close-btn" id="closeSignup">&times;</span>
+        <h2>CRÉER UN COMPTE</h2>
+        <form id="signupForm">
+          <div class="row">
+            <div class="form-group">
+              <label>Prénom</label>
+              <input type="text" name="prenom" placeholder="ex: John" required>
+            </div>
+            <div class="form-group">
+              <label>Nom</label>
+              <input type="text" name="nom" placeholder="ex: Smith" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email"
+              placeholder="ex: john.smith@mail.com" required>
+          </div>
+          <div class="form-group password-group">
+            <label>Mot de passe</label>
+            <input type="password" name="password" id="password" required>
+            <span class="toggle-password"
+              onclick="togglePasswordVisibility('password', this)">👁️</span>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Enregistrer</button>
+            <a href="#" class="btn-link" id="showLogin">← Retour</a>
+
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section class="products-section">
+      <div class="product-grid">
+
+        <div class="product-card">
+          <span class="badge-discount">-59%</span>
+          <img src="images/zinc_50mg-fotor-bg-remover-20250425113132.png"
+            alt="Maltesers Hi-Protein Powder" class="product-img">
+          <h3>Zinc 50mg</h3>
+          <p class="brand">Force Factor</p>
+          <div class="stars">★★★★★</div>
+          <p class="price">
+            <span>16,50 €</span>
+
+          </p>
+          <button class="btn-add-cart" data-modal="modal-zinc">🛒Ajouter au
+            panier</button>
+        </div>
+
+        <div class="product-card">
+          <span class="badge-discount">-55%</span>
+          <img src="images/tri-magnesium-fotor-bg-remover-20250425113543.png"
+            alt="Mars Hi-Protein Powder" class="product-img">
+          <h3>Tri-magnesium</h3>
+          <p class="brand">Applied Nutrition</p>
+          <div class="stars">★★★★☆</div>
+          <p class="price">
+            <span>29,99 €</span>
+
+          </p>
+          <button class="btn-add-cart"
+            data-modal="modal-tri-magnesium">🛒Ajouter au panier</button>
+        </div>
+
+        <div class="product-card">
+          <span class="badge-discount">-20%</span>
+          <img src="images/zma-fotor-bg-remover-20250425112536.png"
+            alt="100% Whey Pro" class="product-img">
+          <h3>ZMA</h3>
+          <p class="brand">Applied Nutrition</p>
+          <div class="stars">☆☆☆☆☆</div>
+          <p class="price">À partir de <span class="new-price">31,92
+              €</span></p>
+          <button class="btn-add-cart" data-modal="modal-zma">🛒Ajouter au
+            panier</button>
+        </div>
+
+        <div class="product-card">
+          <span class="badge-discount">-16%</span>
+          <img
+            src="images/zmb_pidol-fotor-bg-remover-20250425112350-fotor-bg-remover-20250425112442.png"
+            alt="Advanced Whey Protein" class="product-img">
+          <h3>ZMB Pidolates</h3>
+          <p class="brand"> Nutrimuscle</p>
+          <div class="stars">★★★★☆</div>
+          <p class="price">
+            <span>24,95 €</span>
+
+          </p>
+          <button class="btn-add-cart" data-modal="modal-zmb">🛒Ajouter au
+            panier</button>
+        </div>
+
+        <div class="product-card">
+          <span class="badge-discount">-16%</span>
+          <img src="images/ZMG-fotor-bg-remover-20250425112825.png"
+            alt="Advanced Whey Protein" class="product-img">
+          <h3>ZMG</h3>
+          <p class="brand"> MyMUSCLE</p>
+          <div class="stars">★★★★☆</div>
+          <p class="price">
+            <span>18,32 €</span>
+
+          </p>
+          <button class="btn-add-cart" data-modal="modal-zmg">🛒Ajouter au
+            panier</button>
+        </div>
+
+        <div class="product-card">
+          <span class="badge-discount">-16%</span>
+          <img src="images/bormax-fotor-bg-remover-2025042511404.png"
+            alt="Advanced Whey Protein" class="product-img">
+          <h3>Bor max</h3>
+          <p class="brand">GEN GERMAN ELITE NUTRITION</p>
+          <div class="stars">★★★★☆</div>
+          <p class="price">
+            <span>18,90 €</span>
+
+          </p>
+          <button class="btn-add-cart" data-modal="modal-bormax">🛒Ajouter au
+            panier</button>
+        </div>
+
+        <div class="product-card">
+          <span class="badge-discount">-16%</span>
+          <img src="images/boronComplex-fotor-bg-remover-2025042511426.png"
+            alt="Advanced Whey Protein" class="product-img">
+          <h3>Boron complexe</h3>
+          <p class="brand">Horbäach</p>
+          <div class="stars">★★★★☆</div>
+          <p class="price">
+            <span> 9,30 €</span>
+
+            <button class="btn-add-cart" data-modal="modal-boron">🛒Ajouter au
+              panier</button>
+          </div>
+
+          <div class="product-card">
+            <span class="badge-discount">-16%</span>
+            <img
+              src="images/zinc_bisglycinate-fotor-bg-remover-20250425112216.png"
+              alt="Advanced Whey Protein" class="product-img">
+            <h3>Zinc Bisglycinate</h3>
+            <p class="brand">Novoma</p>
+            <div class="stars">★★★★☆</div>
+            <p class="price">
+              <span>16,90 €</span>
+
+            </p>
+            <button class="btn-add-cart"
+              data-modal="modal-zinc-bisglycinate">🛒Ajouter au panier</button>
+          </div>
+
+          <div class="product-card">
+            <span class="badge-discount">-16%</span>
+            <img src="images/mg_glycinate-fotor-bg-remover-2025042511505.png"
+              alt="Advanced Whey Protein" class="product-img">
+            <h3>Magnesium Glycinate </h3>
+            <p class="brand">365 by Whole Foods Market </p>
+            <div class="stars">★★★★☆</div>
+            <p class="price">
+              <span> 15,50 €</span>
+
+            </p>
+            <button class="btn-add-cart"
+              data-modal="modal-mg-glycinate">🛒Ajouter au panier</button>
+          </div>
+
+          <div class="product-card">
+            <span class="badge-discount">-16%</span>
+            <img src="images/mgCitratenow-fotor-bg-remover-20250425115210.png"
+              alt="Advanced Whey Protein" class="product-img">
+            <h3>Magnesium Citrate</h3>
+            <p class="brand">NOW Foods</p>
+            <div class="stars">★★★★☆</div>
+            <p class="price">
+              <span>14,70 €</span>
+
+            </p>
+            <button class="btn-add-cart" data-modal="modal-mg-citrate">🛒Ajouter
+              au panier</button>
+          </div>
+
+          <div class="product-card">
+            <span class="badge-discount">-16%</span>
+            <img
+              src="images/selenium_complex-fotor-bg-remover-2025042511584.png"
+              alt="Advanced Whey Protein" class="product-img">
+            <h3>Selenium complex</h3>
+            <p class="brand">Horbaach </p>
+            <div class="stars">★★★★☆</div>
+            <p class="price">
+              <span>6,10 €</span>
+
+            </p>
+            <button class="btn-add-cart" data-modal="modal-selenium">🛒Ajouter
+              au panier</button>
+          </div>
+
+          <div class="product-card">
+            <span class="badge-discount">-16%</span>
+            <img src="images/ionic_mineral-fotor-bg-remover-20250425112946.png"
+              alt="Advanced Whey Protein" class="product-img">
+            <h3>multiple mineral</h3>
+            <p class="brand">ionic mineral</p>
+            <div class="stars">★★★★☆</div>
+            <p class="price">
+              <span>18,50 €</span>
+
+            </p>
+            <button class="btn-add-cart"
+              data-modal="modal-multiple-mineral">🛒Ajouter au panier</button>
+          </div>
+
+          <div class="product-card">
+            <span class="badge-discount">-16%</span>
+            <img src="images/ca_mg,zc-fotor-bg-remover-2025042512630.png"
+              alt="Advanced Whey Protein" class="product-img">
+            <h3>Calcium Zinc Magnesium</h3>
+            <p class="brand">BioTechUSA</p>
+            <div class="stars">★★★★☆</div>
+            <p class="price">
+              <span> 13,90 €</span>
+
+            </p>
+            <button class="btn-add-cart" data-modal="modal-czm">🛒Ajouter au
+              panier</button>
+          </div>
+
+          <div class="product-card">
+            <span class="badge-discount">-16%</span>
+            <img src="images/zmaspartate-fotor-bg-remover-20250425121037.png"
+              alt="Advanced Whey Protein" class="product-img">
+            <h3>Zinc Magnesium Aspartate</h3>
+            <p class="brand">Optimun Nutrition</p>
+            <div class="stars">★★★★☆</div>
+            <p class="price">
+              <span>20,40 €</span>
+
+            </p>
+            <button class="btn-add-cart"
+              data-modal="modal-zma-aspartate">🛒Ajouter au panier</button>
+          </div>
+
+          <div class="product-card">
+            <span class="badge-discount">-16%</span>
+            <img src="images/ironBisglycina-fotor-bg-remover-20250425121343.png"
+              alt="Advanced Whey Protein" class="product-img">
+            <h3>Iron Bisglycinate</h3>
+            <p class="brand">Bronson</p>
+            <div class="stars">★★★★☆</div>
+            <p class="price">
+              <span>13,90 €</span>
+
+            </p>
+            <button class="btn-add-cart" data-modal="modal-iron">🛒Ajouter au panier</button>
+          </div>
+
+          <div class="product-card">
+            <span class="badge-discount">-16%</span>
+            <img src="images/cal_citrate2-fotor-bg-remover-20250425121856.png"
+              alt="Advanced Whey Protein" class="product-img">
+            <h3>Calcium Citrate</h3>
+            <p class="brand">Now Foods</p>
+            <div class="stars">★★★★☆</div>
+            <p class="price">
+              <span>15,60 €</span>
+
+            </p>
+            <button class="btn-add-cart" data-modal="modal-calcium-citrate">🛒Ajouter au panier</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Modales cachées pour chaque produit -->
+      <!-- Modal Zinc 50mg -->
+      <div class="product-modal" id="modal-zinc">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img src="images/zinc_50mg-fotor-bg-remover-20250425113132.png"
+                alt="Zinc 50mg" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Zinc 50mg</h2>
+              <p class="brand">Force Factor</p>
+              <p class="product-description">Renforce le système immunitaire et
+                soutient les fonctions hormonales.</p>
+              <p class="product-price">Prix : <strong>16,50 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-zinc">Taille</label>
+                <select id="taille-zinc">
+                  <option>90 comprimés</option>
+                  <option>120 comprimés</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-zinc">Saveur</label>
+                <select id="saveur-zinc">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Tri-magnesium -->
+      <div class="product-modal" id="modal-tri-magnesium">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img
+                src="images/tri-magnesium-fotor-bg-remover-20250425113543.png"
+                alt="Tri-magnesium" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Tri-magnesium</h2>
+              <p class="brand">Applied Nutrition</p>
+              <p class="product-description">Haute absorption et réduction de la
+                fatigue.</p>
+              <p class="product-price">Prix : <strong>29,99 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-tri">Taille</label>
+                <select id="taille-tri">
+                  <option>90 capsules</option>
+                  <option>180 capsules</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-tri">Saveur</label>
+                <select id="saveur-tri">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal ZMA -->
+      <div class="product-modal" id="modal-zma">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img src="images/zma-fotor-bg-remover-20250425112536.png"
+                alt="ZMA" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>ZMA</h2>
+              <p class="brand">Applied Nutrition</p>
+              <p class="product-description">Soutient la récupération musculaire
+                et les fonctions hormonales.</p>
+              <p class="product-price">Prix : <strong>31,92 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-zma">Taille</label>
+                <select id="taille-zma">
+                  <option>90 capsules</option>
+                  <option>120 capsules</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-zma">Saveur</label>
+                <select id="saveur-zma">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal ZMB Pidolates -->
+      <div class="product-modal" id="modal-zmb">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img
+                src="images/zmb_pidol-fotor-bg-remover-20250425112350-fotor-bg-remover-20250425112442.png"
+                alt="ZMB Pidolates" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>ZMB Pidolates</h2>
+              <p class="brand">Nutrimuscle</p>
+              <p class="product-description">Formule minérale complète pour la
+                récupération et la performance.</p>
+              <p class="product-price">Prix : <strong>24,95 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-zmb">Taille</label>
+                <select id="taille-zmb">
+                  <option>90 comprimés</option>
+                  <option>180 comprimés</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-zmb">Saveur</label>
+                <select id="saveur-zmb">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal ZMG -->
+      <div class="product-modal" id="modal-zmg">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img src="images/ZMG-fotor-bg-remover-20250425112825.png"
+                alt="ZMG" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>ZMG</h2>
+              <p class="brand">MyMUSCLE</p>
+              <p class="product-description">Formule avancée pour soutenir
+                l'équilibre minéral et hormonal.</p>
+              <p class="product-price">Prix : <strong>18,32 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-zmg">Taille</label>
+                <select id="taille-zmg">
+                  <option>90 comprimés</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-zmg">Saveur</label>
+                <select id="saveur-zmg">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Bor Max -->
+      <div class="product-modal" id="modal-bormax">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img src="images/bormax-fotor-bg-remover-2025042511404.png"
+                alt="Bor Max" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Bor Max</h2>
+              <p class="brand">GEN GERMAN ELITE NUTRITION</p>
+              <p class="product-description">Soutient les os, articulations et
+                fonctions hormonales.</p>
+              <p class="product-price">Prix : <strong>18,90 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-bormax">Taille</label>
+                <select id="taille-bormax">
+                  <option>90 capsules</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-bormax">Saveur</label>
+                <select id="saveur-bormax">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Boron Complexe -->
+      <div class="product-modal" id="modal-boron">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img src="images/boronComplex-fotor-bg-remover-2025042511426.png"
+                alt="Boron Complexe" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Boron Complexe</h2>
+              <p class="brand">Horbäach</p>
+              <p class="product-description">Soutient la santé osseuse et la
+                fonction hormonale.</p>
+              <p class="product-price">Prix : <strong>9,30 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-boron">Taille</label>
+                <select id="taille-boron">
+                  <option>250 comprimés</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-boron">Saveur</label>
+                <select id="saveur-boron">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Zinc Bisglycinate -->
+      <div class="product-modal" id="modal-zinc-bisglycinate">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img
+                src="images/zinc_bisglycinate-fotor-bg-remover-20250425112216.png"
+                alt="Zinc Bisglycinate" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Zinc Bisglycinate</h2>
+              <p class="brand">Novoma</p>
+              <p class="product-description">Immunité et énergie cellulaire
+                optimale.</p>
+              <p class="product-price">Prix : <strong>16,90 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-zbg">Taille</label>
+                <select id="taille-zbg">
+                  <option>120 gélules</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-zbg">Saveur</label>
+                <select id="saveur-zbg">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Magnesium Glycinate -->
+      <div class="product-modal" id="modal-mg-glycinate">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img src="images/mg_glycinate-fotor-bg-remover-2025042511505.png"
+                alt="Magnesium Glycinate" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Magnesium Glycinate</h2>
+              <p class="brand">365 by Whole Foods Market</p>
+              <p class="product-description">Favorise la détente musculaire et
+                le sommeil.</p>
+              <p class="product-price">Prix : <strong>15,50 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-mg">Taille</label>
+                <select id="taille-mg">
+                  <option>120 gélules</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-mg">Saveur</label>
+                <select id="saveur-mg">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Magnesium Citrate -->
+      <div class="product-modal" id="modal-mg-citrate">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img src="images/mgCitratenow-fotor-bg-remover-20250425115210.png"
+                alt="Magnesium Citrate" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Magnesium Citrate</h2>
+              <p class="brand">NOW Foods</p>
+              <p class="product-description">Apport en magnésium hautement
+                biodisponible.</p>
+              <p class="product-price">Prix : <strong>14,70 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-mgc">Taille</label>
+                <select id="taille-mgc">
+                  <option>100 gélules</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-mgc">Saveur</label>
+                <select id="saveur-mgc">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Selenium Complex -->
+      <div class="product-modal" id="modal-selenium">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img
+                src="images/selenium_complex-fotor-bg-remover-2025042511584.png"
+                alt="Selenium Complex" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Selenium Complex</h2>
+              <p class="brand">Horbaach</p>
+              <p class="product-description">Antioxydant puissant pour
+                l'immunité et la santé cellulaire.</p>
+              <p class="product-price">Prix : <strong>6,10 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-selenium">Taille</label>
+                <select id="taille-selenium">
+                  <option>200 comprimés</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-selenium">Saveur</label>
+                <select id="saveur-selenium">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Multiple Mineral -->
+      <div class="product-modal" id="modal-multiple-mineral">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img
+                src="images/ionic_mineral-fotor-bg-remover-20250425112946.png"
+                alt="Multiple Mineral" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Multiple Mineral</h2>
+              <p class="brand">Ionic Mineral</p>
+              <p class="product-description">Complexe complet de minéraux
+                ioniques essentiels.</p>
+              <p class="product-price">Prix : <strong>18,50 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-multi">Taille</label>
+                <select id="taille-multi">
+                  <option>500 ml</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-multi">Saveur</label>
+                <select id="saveur-multi">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Calcium Zinc Magnesium -->
+      <div class="product-modal" id="modal-czm">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img src="images/ca_mg,zc-fotor-bg-remover-2025042512630.png"
+                alt="Calcium Zinc Magnesium" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Calcium Zinc Magnesium</h2>
+              <p class="brand">BioTechUSA</p>
+              <p class="product-description">Soutien osseux, immunité et
+                contraction musculaire.</p>
+              <p class="product-price">Prix : <strong>13,90 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-czm">Taille</label>
+                <select id="taille-czm">
+                  <option>100 comprimés</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-czm">Saveur</label>
+                <select id="saveur-czm">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Zinc Magnesium Aspartate -->
+      <div class="product-modal" id="modal-zma-aspartate">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img src="images/zmaspartate-fotor-bg-remover-20250425121037.png"
+                alt="Zinc Magnesium Aspartate" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Zinc Magnesium Aspartate</h2>
+              <p class="brand">Optimum Nutrition</p>
+              <p class="product-description">Récupération musculaire et
+                équilibre électrolytique.</p>
+              <p class="product-price">Prix : <strong>20,40 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-zma-asp">Taille</label>
+                <select id="taille-zma-asp">
+                  <option>120 gélules</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-zma-asp">Saveur</label>
+                <select id="saveur-zma-asp">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Iron Bisglycinate -->
+      <div class="product-modal" id="modal-iron">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img
+                src="images/ironBisglycina-fotor-bg-remover-20250425121343.png"
+                alt="Iron Bisglycinate" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Iron Bisglycinate</h2>
+              <p class="brand">Bronson</p>
+              <p class="product-description">Forme de fer hautement absorbable
+                pour l’énergie et le sang.</p>
+              <p class="product-price">Prix : <strong>13,90 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-iron">Taille</label>
+                <select id="taille-iron">
+                  <option>120 comprimés</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-iron">Saveur</label>
+                <select id="saveur-iron">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Calcium Citrate -->
+      <div class="product-modal" id="modal-calcium-citrate">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="modal-body">
+            <div class="modal-left">
+              <img src="images/cal_citrate2-fotor-bg-remover-20250425121856.png"
+                alt="Calcium Citrate" class="modal-img">
+            </div>
+            <div class="modal-right">
+              <h2>Calcium Citrate</h2>
+              <p class="brand">Now Foods</p>
+              <p class="product-description">Source de calcium pour le maintien
+                des os et dents solides.</p>
+              <p class="product-price">Prix : <strong>15,60 €</strong></p>
+
+              <div class="form-group">
+                <label for="taille-cal">Taille</label>
+                <select id="taille-cal">
+                  <option>120 comprimés</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saveur-cal">Saveur</label>
+                <select id="saveur-cal">
+                  <option>Sans saveur</option>
+                </select>
+              </div>
+
+              <div class="quantity-wrapper">
+                <button class="qty-btn">-</button>
+                <input class="qty-input" type="number" value="1" min="1">
+                <button class="qty-btn">+</button>
+              </div>
+
+              <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+              <div class="extra-info">
+                <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+                <p>📦 Votre commande sera livrée sous 2-3 jours ouvrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>&copy; 2025 SportSupps - Tous droits réservés.</p>
+      </footer>
+
+      <script src="js/script.js"></script>
+    </body>
+  </html>

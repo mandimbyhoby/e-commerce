@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.min.css">
+  <link rel="stylesheet" href="styles/vitamine.css">
+<meta name="description" content="SportSupps - Vente de compléments alimentaires pour sportifs">
+<meta name="author" content="Ton Nom ou Entreprise">
+
+  <title>SportSupps - Compléments Alimentaires</title>
+ 
+
+  
+ 
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1 class="logo">SportSupps</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="search-container">
+        <img src="images/recherche.png" alt="Recherche" class="search-icon" id="toggleSearch">
+        <input type="text" placeholder="Recherche..." class="search-input hidden" id="searchInput">
+      </div>
+      <img src="images/utilisateur_2.png" alt="S'identifier" class="avatar-login" id="loginAvatar">
+
+      <button class="btn-cart">🛒</button>
+    </div>
+  </header>
+
+  <!-- Boîte de dialogue Connexion/Inscription -->
+  <!-- Modal Connexion -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-modal-content">
+      <span class="close-login" id="closeLogin">&times;</span>
+      <h2>Connexion</h2>
+      <form>
+        <input type="text" placeholder="Nom d'utilisateur" required>
+        <input type="password" placeholder="Mot de passe" required>
+        <button type="submit">Se connecter</button>
+      </form>
+      <p class="signup-link">Pas encore de compte ? <a href="#" id="showSignup">S'inscrire</a></p>
+    </div>
+  </div>
+
+  <!-- Modal Inscription -->
+  <div class="signup-modal" id="signupModal">
+    <div class="signup-content">
+      <span class="close-btn" id="closeSignup">&times;</span>
+      <h2>CRÉER UN COMPTE</h2>
+      <form id="signupForm">
+        <div class="row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" name="prenom" placeholder="ex: John" required>
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" name="nom" placeholder="ex: Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="ex: john.smith@mail.com" required>
+        </div>
+        <div class="form-group password-group">
+          <label>Mot de passe</label>
+          <input type="password" name="password" id="password" required>
+          <span class="toggle-password" onclick="togglePasswordVisibility('password', this)">👁️</span>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Enregistrer</button>
+          <a href="#" class="btn-link" id="showLogin">← Retour</a>
+
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section class="products-section">
+    <div class="product-grid">
+      
+      <div class="product-card">
+        <span class="badge-discount">-59%</span>
+        <img src="images/vitabolic-fotor-bg-remover-2025042320453.png" alt="Maltesers Hi-Protein Powder" class="product-img">
+        <h3>Vitabolic</h3>
+        <p class="brand">Biotech USA</p>
+        <div class="stars">★★★★★</div>
+        <p class="price">
+          <span>9,59 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-vitabolic">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-55%</span>
+        <img src="images/vitamineral-fotor-bg-remover-2025042319543.png" alt="Mars Hi-Protein Powder" class="product-img">
+        <h3>Vitamineral</h3>
+        <p class="brand">Addict Sport Nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>15,21 € </span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-vitamineral">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-20%</span>
+        <img src="images/vitamine_c_liposomale-fotor-bg-remover-20250423194543.png" alt="100% Whey Pro" class="product-img">
+        <h3>Vitamine C Liposomale</h3>
+        <p class="brand">Novoma</p>
+        <div class="stars">☆☆☆☆☆</div>
+        <p class="price">À partir de <span class="new-price">27,90 €</span></p>
+        <button class="btn-add-cart" data-modal="modal-vitaminec">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/vitamine_D3_optigura-fotor-bg-remover-20250423194956.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Vitamine D3</h3>
+        <p class="brand">Optigura</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>4,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-vitamineD3optigura">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/vitamineWellHydrate-fotor-bg-remover-20250423195512.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Vitamine well Boost</h3>
+        <p class="brand">Vitamine well</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>34,99 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-vitwellboost">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/vitamino+-fotor-bg-remover-2025042320216.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Vitamino+</h3>
+        <p class="brand">Eric Favre</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>9,90 € €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-vitamino">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/VitamineB-fotor-bg-remover-20250423195223.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Vitamine B Max</h3>
+        <p class="brand">Eric Favre</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>15,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-vitaminebmax">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/vegan-multivit-fotor-bg-remover-2025042320340.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Vegan Multivitamin</h3>
+        <p class="brand">BioTech USA</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">17,90 € </span>
+          <span class="new-price">15,75 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-veganmultivitamin">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/vitamin_biotech-fotor-bg-remover-20250423194413.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Vitamin D3 2000 UI</h3>
+        <p class="brand">BioTech USA</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>12,23 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-vitaminD3">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/K2_MK7-fotor-bg-remover-20250423194011.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Vitamines D3 + K2-MK7</h3>
+        <p class="brand">Nutrimuscle</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">17,95 €</span>
+          <span class="new-price">14,36 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-d3k2mk7">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/B12-fotor-bg-remover-20250423193314.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Vitamine B12 Naturelle</h3>
+        <p class="brand">Novoma</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>18,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-vitamineb12">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/D_K2_MK7-fotor-bg-remover-20250423193519.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>My D3-K2-Mg</h3>
+        <p class="brand">MyMuscle</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>14,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-myd3k2mg">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/D3_1000UI-fotor-bg-remover-20250423193754.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Vitamine D3</h3>
+        <p class="brand">Eric Favre</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>12,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-vitamineD3ericfavre">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/yam_vit-fotor-bg-remover-2025042320292.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Multivitamin</h3>
+        <p class="brand">Yam Nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>29,90 €</span>
+         
+        </p>
+        <button class="btn-add-cart" data-modal="modal-multivitaminyam">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/Vita-min-fotor-bg-remover-20250423203148.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Vita-Min One</h3>
+        <p class="brand">Olimp Sport Nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>6,99 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-vitaminone">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/vit-complex-fotor-bg-remover-2025042320334.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Multi-Vit Complex</h3>
+        <p class="brand">Applied Nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>19,99 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-multivitcomplex">🛒Ajouter au panier</button>
+      </div>
+  
+    </div>
+  </section>
+
+  <!-- Modals -->
+  <!-- ✅ Vitabolic -->
+<div class="product-modal" id="modal-vitabolic">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/vitabolic-fotor-bg-remover-2025042320453.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vitabolic</h2>
+        <div class="promo-banner">Multivitamine complète pour sportifs</div>
+        <p class="product-price">Prix : <span class="dynamic-price">9,59 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>30 comprimés</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Vitamineral -->
+<div class="product-modal" id="modal-vitamineral">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/vitamineral-fotor-bg-remover-2025042319543.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vitamineral</h2>
+        <div class="promo-banner">Multivitamines pour sportifs actifs</div>
+        <p class="product-price">Prix : <span class="dynamic-price">15,21 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>60 comprimés</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Vitamine C Liposomale -->
+<div class="product-modal" id="modal-vitaminec">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/vitamine_c_liposomale-fotor-bg-remover-20250423194543.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vitamine C Liposomale</h2>
+        <div class="promo-banner">Absorption optimisée</div>
+        <p class="product-price">Prix : <span class="dynamic-price">27,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>90 gélules</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Vitamine D3 Optigura -->
+<div class="product-modal" id="modal-vitamineD3optigura">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/vitamine_D3_optigura-fotor-bg-remover-20250423194956.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vitamine D3</h2>
+        <div class="promo-banner">Immunité & os solides</div>
+        <p class="product-price">Prix : <span class="dynamic-price">4,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>100 comprimés</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+   
+<!-- ✅ Vitamine Well Boost -->
+<div class="product-modal" id="modal-vitwellboost">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/vitamineWellHydrate-fotor-bg-remover-20250423195512.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vitamine Well Boost</h2>
+        <div class="promo-banner">Boisson enrichie en vitamines</div>
+        <p class="product-price">Prix : <span class="dynamic-price">34,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>500 ml</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Vitamino+ -->
+<div class="product-modal" id="modal-vitamino">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/vitamino+-fotor-bg-remover-2025042320216.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vitamino+</h2>
+        <div class="promo-banner">Complexe vitaminé essentiel</div>
+        <p class="product-price">Prix : <span class="dynamic-price">9,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>60 comprimés</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Vitamine B Max -->
+<div class="product-modal" id="modal-vitaminebmax">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/VitamineB-fotor-bg-remover-20250423195223.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vitamine B Max</h2>
+        <div class="promo-banner">Énergie et métabolisme</div>
+        <p class="product-price">Prix : <span class="dynamic-price">15,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>60 gélules</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Vegan Multivitamin -->
+<div class="product-modal" id="modal-veganmultivitamin">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/vegan-multivit-fotor-bg-remover-2025042320340.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vegan Multivitamin</h2>
+        <div class="promo-banner">Multivitamines véganes</div>
+        <p class="product-price">Prix : <span class="dynamic-price">15,75 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>60 comprimés</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Vitamin D3 2000 UI -->
+<div class="product-modal" id="modal-vitaminD3">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/vitamin_biotech-fotor-bg-remover-20250423194413.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vitamin D3 2000 UI</h2>
+        <div class="promo-banner">Vitamine D3 pour l'immunité</div>
+        <p class="product-price">Prix : <span class="dynamic-price">12,23 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>60 comprimés</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Vitamines D3 + K2-MK7 -->
+<div class="product-modal" id="modal-d3k2mk7">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/K2_MK7-fotor-bg-remover-20250423194011.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vitamines D3 + K2-MK7</h2>
+        <div class="promo-banner">Formule synergique pour les os</div>
+        <p class="product-price">Prix : <span class="dynamic-price">14,36 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>60 gélules</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Vitamine B12 Naturelle -->
+<div class="product-modal" id="modal-vitamineb12">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/B12-fotor-bg-remover-20250423193314.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vitamine B12 Naturelle</h2>
+        <div class="promo-banner">Énergie et fonctionnement nerveux</div>
+        <p class="product-price">Prix : <span class="dynamic-price">18,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>60 comprimés</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ My D3-K2-Mg -->
+<div class="product-modal" id="modal-myd3k2mg">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/D_K2_MK7-fotor-bg-remover-20250423193519.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>My D3-K2-Mg</h2>
+        <div class="promo-banner">Support osseux et immunitaire</div>
+        <p class="product-price">Prix : <span class="dynamic-price">14,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>60 gélules</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Vitamine D3 (Eric Favre) -->
+<div class="product-modal" id="modal-vitamineD3ericfavre">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/D3_1000UI-fotor-bg-remover-20250423193754.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vitamine D3</h2>
+        <div class="promo-banner">Formule Eric Favre 1000 UI</div>
+        <p class="product-price">Prix : <span class="dynamic-price">12,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>60 comprimés</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Multivitamin (Yam Nutrition) -->
+<div class="product-modal" id="modal-multivitaminyam">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/yam_vit-fotor-bg-remover-2025042320292.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Multivitamin</h2>
+        <div class="promo-banner">Formule Yam Nutrition</div>
+        <p class="product-price">Prix : <span class="dynamic-price">29,90 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>90 comprimés</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Vita-Min One -->
+<div class="product-modal" id="modal-vitaminone">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/Vita-min-fotor-bg-remover-20250423203148.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Vita-Min One</h2>
+        <div class="promo-banner">Multivitamine quotidienne essentielle</div>
+        <p class="product-price">Prix : <span class="dynamic-price">6,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>30 comprimés</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Multi-Vit Complex -->
+<div class="product-modal" id="modal-multivitcomplex">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/vit-complex-fotor-bg-remover-2025042320334.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Multi-Vit Complex</h2>
+        <div class="promo-banner">Complexe multivitaminé complet</div>
+        <p class="product-price">Prix : <span class="dynamic-price">19,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select><option>90 comprimés</option></select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+ <!-- Footer -->
+ <footer class="footer">
+    <p>&copy; 2025 SportSupps - Tous droits réservés.</p>
+  </footer>  
+
+  <script src="js/script.js"></script>
+</body>
+</html>

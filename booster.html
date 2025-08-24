@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.min.css">
+  <link rel="stylesheet" href="styles/booster.css">
+<meta name="description" content="SportSupps - Vente de compléments alimentaires pour sportifs">
+<meta name="author" content="Ton Nom ou Entreprise">
+
+  <title>SportSupps - Compléments Alimentaires</title>
+ 
+
+  
+ 
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1 class="logo">SportSupps</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="search-container">
+        <img src="images/recherche.png" alt="Recherche" class="search-icon" id="toggleSearch">
+        <input type="text" placeholder="Recherche..." class="search-input hidden" id="searchInput">
+      </div>
+      <img src="images/utilisateur_2.png" alt="S'identifier" class="avatar-login" id="loginAvatar">
+
+      <button class="btn-cart">🛒</button>
+    </div>
+  </header>
+
+  <!-- Boîte de dialogue Connexion/Inscription -->
+  <!-- Modal Connexion -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-modal-content">
+      <span class="close-login" id="closeLogin">&times;</span>
+      <h2>Connexion</h2>
+      <form>
+        <input type="text" placeholder="Nom d'utilisateur" required>
+        <input type="password" placeholder="Mot de passe" required>
+        <button type="submit">Se connecter</button>
+      </form>
+      <p class="signup-link">Pas encore de compte ? <a href="#" id="showSignup">S'inscrire</a></p>
+    </div>
+  </div>
+
+  <!-- Modal Inscription -->
+  <div class="signup-modal" id="signupModal">
+    <div class="signup-content">
+      <span class="close-btn" id="closeSignup">&times;</span>
+      <h2>CRÉER UN COMPTE</h2>
+      <form id="signupForm">
+        <div class="row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" name="prenom" placeholder="ex: John" required>
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" name="nom" placeholder="ex: Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="ex: john.smith@mail.com" required>
+        </div>
+        <div class="form-group password-group">
+          <label>Mot de passe</label>
+          <input type="password" name="password" id="password" required>
+          <span class="toggle-password" onclick="togglePasswordVisibility('password', this)">👁️</span>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Enregistrer</button>
+          <a href="#" class="btn-link" id="showLogin">← Retour</a>
+
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section class="products-section">
+    <div class="product-grid">
+      
+      <div class="product-card">
+        <span class="badge-discount">-59%</span>
+        <img src="images/scitec_testo-fotor-bg-remover-2025051519524.png" alt="Maltesers Hi-Protein Powder" class="product-img">
+        <h3>Testo punch</h3>
+        <p class="brand">Scitec nutrition</p>
+        <div class="stars">★★★★★</div>
+        <p class="price">
+          <span>36,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-testo-punch">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-55%</span>
+        <img src="images/olimp_testo-fotor-bg-remover-2025051520154.png" alt="Mars Hi-Protein Powder" class="product-img">
+        <h3>Testoxeed</h3>
+        <p class="brand">Olimp</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">24,90 €</span>
+          <span class="new-price">10,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-testoxeed">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-20%</span>
+        <img src="images/turbo_testo-fotor-bg-remover-2025051519544.png" alt="100% Whey Pro" class="product-img">
+        <h3>Turbo Testo</h3>
+        <p class="brand">Erci Favre</p>
+        <div class="stars">☆☆☆☆☆</div>
+        <p class="price">À partir de <span class="new-price">24,90 €</span></p>
+        <button class="btn-add-cart" data-modal="modal-turbo-testo">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/stacker_testo-fotor-bg-remover-20250515195547.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Testo 4HD</h3>
+        <p class="brand">Stacker</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>26,91 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-testo-4hd">🛒Ajouter au panier</button>
+      </div>
+
+     
+  </section>
+
+  ...
+
+<!-- ✅ Modales pour produits Testo -->
+
+<!-- Modal Testo Punch -->
+<div class="product-modal" id="modal-testo-punch">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/scitec_testo-fotor-bg-remover-2025051519524.png" alt="Testo Punch" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Testo Punch</h2>
+        <p class="brand">Scitec Nutrition</p>
+        <p class="product-description">Booster de testostérone naturel pour la force et la vitalité.</p>
+        <p class="product-price">Prix : <strong>36,90 €</strong></p>
+
+        <div class="form-group">
+          <label>Taille</label>
+          <select><option>90 gélules</option></select>
+        </div>
+
+        <div class="form-group">
+          <label>Saveur</label>
+          <select><option>Sans saveur</option></select>
+        </div>
+
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" type="number" value="1" min="1">
+          <button class="qty-btn">+</button>
+        </div>
+
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+        <div class="extra-info">
+          <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+          <p>📦 Livraison en 2-3 jours ouvrés</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Testoxeed -->
+<div class="product-modal" id="modal-testoxeed">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/olimp_testo-fotor-bg-remover-2025051520154.png" alt="Testoxeed" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Testoxeed</h2>
+        <p class="brand">Olimp</p>
+        <p class="product-description">Formule avancée pour soutenir la production naturelle de testostérone.</p>
+        <p class="product-price">Prix : <strong>10,99 €</strong> <span class="old-price" style="text-decoration: line-through; color: gray; font-size: 14px;">24,90 €</span></p>
+
+        <div class="form-group">
+          <label>Taille</label>
+          <select><option>120 capsules</option></select>
+        </div>
+
+        <div class="form-group">
+          <label>Saveur</label>
+          <select><option>Sans saveur</option></select>
+        </div>
+
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" type="number" value="1" min="1">
+          <button class="qty-btn">+</button>
+        </div>
+
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+        <div class="extra-info">
+          <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+          <p>📦 Livraison en 2-3 jours ouvrés</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Turbo Testo -->
+<div class="product-modal" id="modal-turbo-testo">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/turbo_testo-fotor-bg-remover-2025051519544.png" alt="Turbo Testo" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Turbo Testo</h2>
+        <p class="brand">Eric Favre</p>
+        <p class="product-description">Stimulant hormonal puissant pour les athlètes.</p>
+        <p class="product-price">Prix : <strong>24,90 €</strong></p>
+
+        <div class="form-group">
+          <label>Taille</label>
+          <select><option>60 comprimés</option></select>
+        </div>
+
+        <div class="form-group">
+          <label>Saveur</label>
+          <select><option>Sans saveur</option></select>
+        </div>
+
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" type="number" value="1" min="1">
+          <button class="qty-btn">+</button>
+        </div>
+
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+        <div class="extra-info">
+          <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+          <p>📦 Livraison en 2-3 jours ouvrés</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Testo 4HD -->
+<div class="product-modal" id="modal-testo-4hd">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/stacker_testo-fotor-bg-remover-20250515195547.png" alt="Testo 4HD" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Testo 4HD</h2>
+        <p class="brand">Stacker</p>
+        <p class="product-description">Combinaison de nutriments pour augmenter la testostérone libre.</p>
+        <p class="product-price">Prix : <strong>26,91 €</strong></p>
+
+        <div class="form-group">
+          <label>Taille</label>
+          <select><option>120 gélules</option></select>
+        </div>
+
+        <div class="form-group">
+          <label>Saveur</label>
+          <select><option>Sans saveur</option></select>
+        </div>
+
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" type="number" value="1" min="1">
+          <button class="qty-btn">+</button>
+        </div>
+
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+
+        <div class="extra-info">
+          <p>🚚 Livraison gratuite dès 49 € d'achats</p>
+          <p>📦 Livraison en 2-3 jours ouvrés</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+ <!-- Footer -->
+ <footer class="footer">
+    <p>&copy; 2025 SportSupps - Tous droits réservés.</p>
+  </footer>  
+
+  <script src="js/script.js"></script>
+</body>
+</html>

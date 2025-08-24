@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.min.css">
+  <link rel="stylesheet" href="styles/pre.css">
+<meta name="description" content="SportSupps - Vente de compléments alimentaires pour sportifs">
+<meta name="author" content="Ton Nom ou Entreprise">
+
+  <title>SportSupps - Compléments Alimentaires</title>
+ 
+
+  
+ 
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1 class="logo">SportSupps</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="search-container">
+        <img src="images/recherche.png" alt="Recherche" class="search-icon" id="toggleSearch">
+        <input type="text" placeholder="Recherche..." class="search-input hidden" id="searchInput">
+      </div>
+      <img src="images/utilisateur_2.png" alt="S'identifier" class="avatar-login" id="loginAvatar">
+
+      <button class="btn-cart">🛒</button>
+    </div>
+  </header>
+
+  <!-- Boîte de dialogue Connexion/Inscription -->
+  <!-- Modal Connexion -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-modal-content">
+      <span class="close-login" id="closeLogin">&times;</span>
+      <h2>Connexion</h2>
+      <form>
+        <input type="text" placeholder="Nom d'utilisateur" required>
+        <input type="password" placeholder="Mot de passe" required>
+        <button type="submit">Se connecter</button>
+      </form>
+      <p class="signup-link">Pas encore de compte ? <a href="#" id="showSignup">S'inscrire</a></p>
+    </div>
+  </div>
+
+  <!-- Modal Inscription -->
+  <div class="signup-modal" id="signupModal">
+    <div class="signup-content">
+      <span class="close-btn" id="closeSignup">&times;</span>
+      <h2>CRÉER UN COMPTE</h2>
+      <form id="signupForm">
+        <div class="row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" name="prenom" placeholder="ex: John" required>
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" name="nom" placeholder="ex: Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="ex: john.smith@mail.com" required>
+        </div>
+        <div class="form-group password-group">
+          <label>Mot de passe</label>
+          <input type="password" name="password" id="password" required>
+          <span class="toggle-password" onclick="togglePasswordVisibility('password', this)">👁️</span>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Enregistrer</button>
+          <a href="#" class="btn-link" id="showLogin">← Retour</a>
+
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section class="products-section">
+    <div class="product-grid">
+      
+      <div class="product-card">
+        <span class="badge-discount">-59%</span>
+        <img src="images/moons_truck-fotor-bg-remover-2025042120932.png" alt="Maltesers Hi-Protein Powder" class="product-img">
+        <h3>Moonstruck</h3>
+        <p class="brand">Zoomad Labs</p>
+        <div class="stars">★★★★★</div>
+        <p class="price">
+          <span>39,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-moonstruck">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-55%</span>
+        <img src="images/pre.png" alt="Mars Hi-Protein Powder" class="product-img">
+        <h3>Platinium pre-workout</h3>
+        <p class="brand">Optimum nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>32,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-platinium">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-20%</span>
+        <img src="images/curse-fotor-bg-remover-2025042120832.png" alt="100% Whey Pro" class="product-img">
+        <h3>The Curse</h3>
+        <p class="brand">Cobra Labs/JNX Sports </p>
+        <div class="stars">☆☆☆☆☆</div>
+         <span>35,90 €</span>
+        <button class="btn-add-cart" data-modal="modal-curse">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/black_blood-fotor-bg-remover-20250421195241.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Black Blood CAF+</h3>
+        <p class="brand">BioTech USA</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>35,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-blackblood">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/pump-formula-fotor-bg-remover-20250421195610.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Pump Pre-Workout Formula</h3>
+        <p class="brand">OstroVit</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>€23.95</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-pumpformula">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/supernova-fotor-bg-remover-20250421195716.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Supernova</h3>
+        <p class="brand">BioTech USA</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>59,99 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-supernova">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/weiler-fotor-bg-remover-20250421195818.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>R-Weiler</h3>
+        <p class="brand">Olimp</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+
+          
+          <span>44,50 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-rweiler">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/thuper_thavage-fotor-bg-remover-2025042120269.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Thuper Thavage</h3>
+        <p class="brand"> Cherry Berry</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>$59.90</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-thuper">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/outlift-fotor-bg-remover-20250421202515.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Outlift Amped</h3>
+        <p class="brand">Nutrex</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>59,99 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-outlift">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/gainful-fotor-bg-remover-20250421202155.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Pre-workout</h3>
+        <p class="brand">	Gainful</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>24 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-gainful">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/eurphoriq-fotor-bg-remover-2025042120211.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Euphoriq</h3>
+        <p class="brand">MuscleTech</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>36 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-euphoriq">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/c4-fotor-bg-remover-20250421195138.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>C4</h3>
+        <p class="brand">Cellucor</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span> 39,90 €  </span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-c4">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/pre_pump-fotor-bg-remover-20250421203911.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Pump 3G Pre-Workout </h3>
+        <p class="brand"> Applied Nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span> 22,95 €</span>
+      
+        </p>
+        <button class="btn-add-cart" data-modal="modal-pump3g">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/M6teen-fotor-bg-remover-2025042120375.png" alt="Advanced Whey Protein" class="product-img">
+        <h3> M6Teen Pre-Workout Shot</h3>
+        <p class="brand">Dorian Yates Nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>20,50 €</span>
+        
+        </p>
+        <button class="btn-add-cart" data-modal="modal-m6teen">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/Pre-Workout-TC-fotor-bg-remover-2025042120389.png" alt="Advanced Whey Protein" class="product-img">
+        <h3> Pre-Workout </h3>
+        <p class="brand">  Outwork Nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>37 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-outwork">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/hohn_wick-fotor-bg-remover-2025042120233.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Wick Mode Pre-Workout</h3>
+        <p class="brand">Wick Mode</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>28 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-wickmode">🛒Ajouter au panier</button>
+      </div>
+  
+    </div>
+  </section>
+
+<!-- Modales cachées pour chaque produit -->
+
+<!-- ✅ Moonstruck -->
+<div class="product-modal" id="modal-moonstruck">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/moons_truck-fotor-bg-remover-2025042120932.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Moonstruck</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">39,90€</span></p>
+
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Cola</option>
+            <option>Red Pump</option>
+            <option>Orange</option>
+            <option>Myrtille</option>
+            <option>Lime Crime Mint</option>
+          </select>
+        </div>
+
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Platinium Pre-Workout -->
+<div class="product-modal" id="modal-platinium">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/pre.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Platinium Pre-Workout</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">32,90€</span></p>
+
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Citron</option>
+            <option>Pomme verte</option>
+            <option>Framboise bleue</option>
+          </select>
+        </div>
+
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ The Curse -->
+<div class="product-modal" id="modal-curse">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/curse-fotor-bg-remover-2025042120832.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>The Curse</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">35,90€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Pomme Verte</option>
+            <option>Blue Raspberry</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Black Blood CAF+ -->
+<div class="product-modal" id="modal-blackblood">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/black_blood-fotor-bg-remover-20250421195241.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Black Blood CAF+</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">35,90€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Citron</option>
+            <option>Fruits rouges</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Pump Pre-Workout Formula -->
+<div class="product-modal" id="modal-pumpformula">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/pump-formula-fotor-bg-remover-20250421195610.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Pump Pre-Workout Formula</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">23,95€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Fruits rouges</option>
+            <option>Pastèque</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Supernova -->
+<div class="product-modal" id="modal-supernova">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/supernova-fotor-bg-remover-20250421195716.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Supernova</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">49,99€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Orange</option>
+            <option>Fruit Punch</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ R-Weiler -->
+<div class="product-modal" id="modal-rweiler">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/weiler-fotor-bg-remover-20250421195818.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>R-Weiler</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">44,50€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Cola</option>
+            <option>Red Berry</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Thuper Thavage -->
+<div class="product-modal" id="modal-thuper">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/thuper_thavage-fotor-bg-remover-2025042120269.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Thuper Thavage</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">59,90€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Cherry Berry</option>
+            <option>Citron Glacé</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Outlift Amped -->
+<div class="product-modal" id="modal-outlift">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/outlift-fotor-bg-remover-20250421202515.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Outlift Amped</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">59,99€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Watermelon</option>
+            <option>Blue Raspberry</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ✅ Gainful Pre-Workout -->
+<div class="product-modal" id="modal-gainful">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/gainful-fotor-bg-remover-20250421202155.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Gainful Pre-Workout</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">24€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Fraise Citron</option>
+            <option>Pastèque</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ✅ Euphoriq -->
+<div class="product-modal" id="modal-euphoriq">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/eurphoriq-fotor-bg-remover-2025042120211.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Euphoriq</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">36€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Cerise</option>
+            <option>Orange Mangue</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ C4 -->
+<div class="product-modal" id="modal-c4">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/c4-fotor-bg-remover-20250421195138.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>C4</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">39,90€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Fruit Punch</option>
+            <option>Givre citron</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ✅ Pump 3G Pre-Workout -->
+<div class="product-modal" id="modal-pump3g">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/pre_pump-fotor-bg-remover-20250421203911.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Pump 3G Pre-Workout</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">22,95€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Fruit Punch</option>
+            <option>Blue Raspberry</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ M6Teen Pre-Workout Shot -->
+<div class="product-modal" id="modal-m6teen">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/M6teen-fotor-bg-remover-2025042120375.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>M6Teen Pre-Workout Shot</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">20,50€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Citron Vert</option>
+            <option>Fruits Rouges</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ✅ Pre-Workout (Outwork Nutrition) -->
+<div class="product-modal" id="modal-outwork">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/Pre-Workout-TC-fotor-bg-remover-2025042120389.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Pre-Workout Outwork</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">37€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Fruits Rouges</option>
+            <option>Citronnade</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ✅ Wick Mode Pre-Workout -->
+<div class="product-modal" id="modal-wickmode">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/hohn_wick-fotor-bg-remover-2025042120233.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Wick Mode Pre-Workout</h2>
+        <div class="promo-banner">Remise spéciale</div>
+        <p class="product-price">Prix : <span class="dynamic-price">28€</span></p>
+        <div class="form-group">
+          <label>Saveur</label>
+          <select>
+            <option>Cola</option>
+            <option>Fruits Tropicaux</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+ <!-- Modals -->
+
+
+ <!-- Footer -->
+ <footer class="footer">
+    <p>&copy; 2025 SportSupps - Tous droits réservés.</p>
+  </footer>  
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js"></script>
+  
+    <script src="js/script.js"></script>
+</body>
+</html>

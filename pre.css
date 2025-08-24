@@ -1,0 +1,903 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+  }
+  
+  .header {
+    position: sticky;         /* rend le header fixe au scroll */
+    top: 0;                   /* colle le header en haut */
+    z-index: 1000;            /* reste au-dessus des autres éléments */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #000;
+    border-bottom: 1px solid #444;
+  }
+  
+  .logo {
+    font-size: 24px;
+    color: orange;
+    font-weight: bold;
+  }
+  
+  .nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+  
+  .nav-menu li a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+  }
+  
+  .nav-menu li a:hover {
+    color: orange;
+  }
+  
+  .btn-cart {
+    background: orange;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+  }
+  
+  .btn-cart:hover {
+    background: #ff7300;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255, 115, 0, 0.4);
+  }
+  
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .search-icon {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .search-icon:hover {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 6px orange);
+  }
+  
+  .search-input {
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    display: none;
+    transition: all 0.3s ease;
+  }
+  
+  .search-input.show {
+    display: inline-block;
+  }
+  
+  .avatar-login {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid orange;
+    transition: transform 0.3s ease;
+  }
+  
+  .avatar-login:hover {
+    transform: scale(1.1);
+  }
+  
+  .btn-login {
+    background: transparent;
+    border: 2px solid orange;
+    padding: 8px 15px;
+    color: orange;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+  }
+  
+  .btn-login:hover {
+    background: orange;
+    color: black;
+  }
+  
+  .header-actions img,
+  .header-actions button {
+    margin-right: 15px;
+  }
+  
+  .login-modal, .signup-modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .login-modal-content {
+    background: #222;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    color: white;
+  }
+  
+  .login-modal-content h2 {
+    margin-bottom: 20px;
+  }
+  
+  .login-modal-content input {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 16px;
+  }
+  
+  .login-modal-content button {
+    background: orange;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .close-login, .close-signup {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .signup-link {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  
+  .signup-link a {
+    color: orange;
+    text-decoration: underline;
+  }
+
+  .password-group {
+    position: relative;
+    margin-bottom: 15px;
+  }
+  
+  .password-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 16px;
+  }
+  
+  .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 16px;
+  }
+  
+  .signup-form-scroll {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-right: 5px;
+  }
+  
+  .login-modal-content::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .login-modal-content::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+  }
+  
+  .login-modal-content::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 16px;
+    color: #fff;
+  }
+  
+  .form-group input {
+    width: 60%;
+  }
+  
+  .iti {
+    width: 100% !important;
+  }
+  .signup-content {
+    background-color: #1e1e1e;
+    padding: 30px 40px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    color: #fff;
+    position: relative;
+    text-align: center;
+  }
+  
+  .signup-content h2 {
+    margin-bottom: 25px;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  
+  .signup-content .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  
+  .signup-content .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #fff;
+  }
+  
+  .signup-content .form-group input[type="text"],
+  .signup-content .form-group input[type="email"],
+  .signup-content .form-group input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+  }
+  
+  .signup-content .password-group {
+    position: relative;
+  }
+  
+  .signup-content .toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 40%;
+    cursor: pointer;
+  }
+  
+  .signup-content .form-group.checkbox {
+    display: flex;
+    align-items: center;
+  }
+  
+  .signup-content .form-group.checkbox input {
+    margin-right: 8px;
+  }
+  
+  .signup-content .form-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  
+  .signup-content .btn-primary {
+    background-color: orange;
+    color: black;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  
+  .signup-content .btn-primary:hover {
+    background-color: #e69500;
+  }
+  
+  .signup-content .btn-link {
+    color: #f1c40f;
+    text-decoration: underline;
+    font-size: 14px;
+  }
+  
+  .signup-content .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  
+  .signup-content .row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .signup-content .row .form-group {
+    flex: 1;
+    min-width: 45%;
+    margin-right: 15px;
+  }
+  /* Supprime la marge à droite du dernier élément pour l’alignement */
+  .signup-content .row .form-group:last-child {
+    margin-right: 0;
+  }    
+
+  .products-section {
+    padding: 50px 20px;
+    background: #111;
+  }
+  
+  .product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+  }
+  
+  .product-card {
+    background: #1e1e1e;
+    border-radius: 10px;
+    padding: 15px;
+    width: 250px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 10px rgba(255, 165, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .product-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 20px rgba(255, 165, 0, 0.3);
+  }
+  
+  .badge-discount {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #d33;
+    color: #fff;
+    padding: 3px 8px;
+    font-size: 14px;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  
+  .product-img {
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    max-width: 100%;
+  }
+  
+  .product-card h3 {
+    font-size: 16px;
+    color: #fff;
+    margin: 10px 0 5px;
+  }
+  
+  .brand {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 5px;
+  }
+  
+  .stars {
+    color: #5fd75f;
+    font-size: 18px;
+    margin: 5px 0;
+  }
+  
+  .price {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  
+  .old-price {
+    color: #999;
+    text-decoration: line-through;
+    margin-right: 5px;
+  }
+  
+  .new-price {
+    color: #09f;
+    font-weight: bold;
+  }
+
+  .btn-add-cart {
+    display: none;
+    margin: 15px auto 0 auto;
+    margin: 30px auto 0 auto;
+    margin-top: 10px;
+    background: #28a745;
+    color:white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 165, 0, 0.3);
+    
+  }
+  
+  .product-card:hover .btn-add-cart {
+    display: block;
+    opacity: 1;
+    transform: translateY(0px);
+  }
+
+  .product-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-wrapper {
+  background: #1a1a1a;
+  color: white;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 850px;
+  width: 90%;
+  border-radius: 12px;
+  padding: 25px;
+  position: relative;
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 22px;
+  color: #aaa;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.close-modal:hover {
+  color: white;
+}
+
+.modal-left {
+  flex: 1 1 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-left img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.modal-right {
+  flex: 1 1 50%;
+  padding: 0 20px;
+}
+
+.modal-right h2 {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.badge-promo {
+  background-color: #28a745;
+  color: white;
+  padding: 8px;
+  margin-bottom: 15px;
+  display: inline-block;
+  border-radius: 8px;
+}
+
+.modal-price {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.modal-right label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.modal-right select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.quantity-wrapper {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.qty-btn {
+  background: #333;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  font-size: 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.qty-input {
+  width: 60px;
+  text-align: center;
+  font-size: 16px;
+  border-radius: 6px;
+  border: none;
+  background: #fff;
+  color: black;
+}
+
+.btn-confirm {
+  background: #28a745;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+.btn-confirm:hover {
+  background: #218838;
+}
+
+.modal-info-box {
+  background: white;
+  color: black;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+ /* ========== style des modals========== */
+  /* ===== MODALE GÉNÉRALE ===== */
+  .product-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 60px 20px;
+  }
+  
+  /* ===== CONTENU MODAL ===== */
+  .modal-content {
+    background: #1e1e1e;
+    color: white;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease-in-out;
+    position: relative;
+    padding: 30px 40px;
+  }
+  
+  /* ===== STRUCTURE INTERNE ===== */
+  .modal-body {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 40px;
+  }
+  
+  /* ===== IMAGE PRODUIT ===== */
+  .modal-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-img {
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  
+  /* ===== CONTENU DROITE ===== */
+  .modal-right {
+    flex: 1.3;
+  }
+  .modal-right h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: white;
+  }
+  
+  /* ===== BANNIÈRE PROMO ===== */
+  .promo-banner {
+    background-color: #4caf50;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-align: center;
+  }
+  
+  /* ===== PRIX ===== */
+  .product-price {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  
+  /* ===== FORM GROUP ===== */
+  .form-group {
+    margin-bottom: 15px;
+  }
+  .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+  }
+  .form-group select {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  
+  /* ===== QUANTITÉ ===== */
+  .quantity-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  .qty-btn {
+    background: #eee;
+    border: none;
+    padding: 10px 18px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 6px;
+    color: black;
+  }
+  .qty-input {
+    width: 50px;
+    text-align: center;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    border-radius: 6px;
+    padding: 6px;
+    background-color: white;
+    color: black;
+  }
+  
+  /* ===== BOUTON PANIER ===== */
+  .modal-add-cart,
+  .product-modal .btn-add-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(to right, #28a745, #218838);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+  }
+  .modal-add-cart img {
+    width: 18px;
+    height: 18px;
+  }
+  
+  /* ===== INFOS LIVRAISON ===== */
+  .delivery-info {
+    background: #f7f7f7;
+    color: #222;
+    font-size: 14px;
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 15px;
+  }
+  
+  /* ===== FERMETURE (X) ===== */
+  .close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 26px;
+    color: #aaa;
+    cursor: pointer;
+  }
+  
+  /* ===== ANIMATION ===== */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  
+  /* ===== RESPONSIVE ===== */
+  @media screen and (max-width: 768px) {
+    .modal-body {
+      flex-direction: column;
+      gap: 20px;
+    }
+  
+    .modal-left,
+    .modal-right {
+      width: 100%;
+      flex: none;
+    }
+  
+    .modal-img {
+      max-height: 250px;
+    }
+  
+    .modal-add-cart {
+      width: 100%;
+    }
+  }
+  
+  
+
+  .footer {
+    text-align: center;
+    padding: 30px;
+    background: #000;
+    border-top: 1px solid #444;
+    color: #aaa;
+  }  
+
+  /* ========== Responsive Design ========== */
+
+@media screen and (max-width: 1024px) {
+    .product-card {
+      width: 45%;
+    }
+  
+    .signup-content .row {
+      flex-direction: row;
+    }
+  
+    .signup-content .row .form-group {
+      min-width: 100%;
+      margin-right: 0;
+    }
+  }
+  
+  @media screen and (max-width: 768px) {
+    .header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  
+    .nav-menu {
+      flex-direction: column;
+      gap: 10px;
+    }
+  
+    .header-actions {
+      justify-content: space-between;
+      width: 100%;
+    }
+  
+    .product-card {
+      width: 80%;
+    }
+  
+    .signup-content .row {
+      flex-direction: column;
+    }
+  
+    .signup-content .row .form-group {
+      width: 100%;
+      margin-right: 0;
+    }
+  
+    .login-modal-content,
+    .signup-content {
+      width: 95%;
+      padding: 20px;
+    }
+  }
+  
+  @media screen and (max-width: 480px) {
+    .logo {
+      font-size: 20px;
+    }
+  
+    .search-input {
+      width: 100%;
+    }
+  
+    .product-card {
+      width: 100%;
+    }
+  
+    .product-img {
+      height: 140px;
+    }
+  
+    .badge-discount {
+      font-size: 12px;
+      padding: 2px 6px;
+    }
+  
+    .signup-content h2,
+    .login-modal-content h2 {
+      font-size: 20px;
+    }
+  
+    .signup-content .btn-primary,
+    .login-modal-content button {
+      font-size: 14px;
+      padding: 10px 20px;
+    }
+  
+    .signup-content .btn-link {
+      font-size: 13px;
+    }
+  
+    .stars {
+      font-size: 16px;
+    }
+  }
+  

@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.min.css">
+  <link rel="stylesheet" href="styles/creatine.css">
+<meta name="description" content="SportSupps - Vente de compléments alimentaires pour sportifs">
+<meta name="author" content="Ton Nom ou Entreprise">
+
+  <title>SportSupps - Compléments Alimentaires</title>
+ 
+
+  
+ 
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1 class="logo">SportSupps</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="search-container">
+        <img src="images/recherche.png" alt="Recherche" class="search-icon" id="toggleSearch">
+        <input type="text" placeholder="Recherche..." class="search-input hidden" id="searchInput">
+      </div>
+      <img src="images/utilisateur_2.png" alt="S'identifier" class="avatar-login" id="loginAvatar">
+
+      <button class="btn-cart">🛒</button>
+    </div>
+  </header>
+
+  <!-- Boîte de dialogue Connexion/Inscription -->
+  <!-- Modal Connexion -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-modal-content">
+      <span class="close-login" id="closeLogin">&times;</span>
+      <h2>Connexion</h2>
+      <form>
+        <input type="text" placeholder="Nom d'utilisateur" required>
+        <input type="password" placeholder="Mot de passe" required>
+        <button type="submit">Se connecter</button>
+      </form>
+      <p class="signup-link">Pas encore de compte ? <a href="#" id="showSignup">S'inscrire</a></p>
+    </div>
+  </div>
+
+  <!-- Modal Inscription -->
+  <div class="signup-modal" id="signupModal">
+    <div class="signup-content">
+      <span class="close-btn" id="closeSignup">&times;</span>
+      <h2>CRÉER UN COMPTE</h2>
+      <form id="signupForm">
+        <div class="row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" name="prenom" placeholder="ex: John" required>
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" name="nom" placeholder="ex: Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="ex: john.smith@mail.com" required>
+        </div>
+        <div class="form-group password-group">
+          <label>Mot de passe</label>
+          <input type="password" name="password" id="password" required>
+          <span class="toggle-password" onclick="togglePasswordVisibility('password', this)">👁️</span>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Enregistrer</button>
+          <a href="#" class="btn-link" id="showLogin">← Retour</a>
+
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section class="products-section">
+    <div class="product-grid">
+      
+      <div class="product-card">
+        <span class="badge-discount">-59%</span>
+        <img src="images/creatine.png" alt="Maltesers Hi-Protein Powder" class="product-img">
+        <h3>Micronised creatine</h3>
+        <p class="brand">Optimum nutrition</p>
+        <div class="stars">★★★★★</div>
+        <p class="price">
+          <span>29,99 €</span>
+         
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-1">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-55%</span>
+        <img src="images/creapure_poudre-fotor-bg-remover-20250521205329.png" alt="Mars Hi-Protein Powder" class="product-img">
+        <h3>Creatine creapure</h3>
+        <p class="brand">Nutrimuscle</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-2">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-20%</span>
+        <img src="images/creatine_3000-fotor-bg-remover-2025052120572.png" alt="100% Whey Pro" class="product-img">
+        <h3>Creatine 3000</h3>
+        <p class="brand">Applied nutriton</p>
+        <div class="stars">☆☆☆☆☆</div>
+         <span class="old-price">16,99 €</span>
+          <span class="new-price">12,79 €</span>
+        <button class="btn-add-cart" data-modal="modal-creatine-3">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/creatine_collagen-fotor-bg-remover-20250521205814.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Harlo 3-in-1 Performance Hydration Drink Mix</h3>
+        <p class="brand">Harlo</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>42 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-4">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/creatine_gummies-fotor-bg-remover-20250521205910.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Creatine gummies</h3>
+        <p class="brand">Naughty Boy</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>12 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-5">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/creatine_500g-fotor-bg-remover-2025052121141.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Creatine monohydrate</h3>
+        <p class="brand">Nutricost</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>24 €</span>
+         
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-6">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/creatine_malate-fotor-bg-remover-2025052121013.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Tri-creatine malate</h3>
+        <p class="brand">BiotechUSA</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>29,90</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-7">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/creatine_vegan-fotor-bg-remover-2025052121101.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Creatine monohydrate</h3>
+        <p class="brand">Pro Fuel</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <p>A partir de </p><span>9,95 €</span></p>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-8">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/Creatine-Nitrate-pd-1-fotor-bg-remover-20250521211058.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Creatine nitrate</h3>
+        <p class="brand">Warrior</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>17,50 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-9">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/creatineHcl-fotor-bg-remover-2025052121349.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Creatine hcl</h3>
+        <p class="brand">MuscleTech</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>23 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-10">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/creatine_nutripure-fotor-bg-remover-20250521214056.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Creatine creapure</h3>
+        <p class="brand">Nutripure</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>16,90 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-11">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/platinium_creatine-fotor-bg-remover-20250521214428.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>100% creatine monohydrate</h3>
+        <p class="brand">MuscleTech</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>26 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-12">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/monohydrate_creatine_one_raw-fotor-bg-remover-20250521215732.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>créatine ONE RAW </h3>
+        <p class="brand">Zoomad Labs </p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>27,95 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-13">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/citrate_creatine-fotor-bg-remover-2025052121543.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Creatine citrate</h3>
+        <p class="brand">Dion</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>29,99 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-14">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/kre-alkalyn-fotor-bg-remover-2025052122117.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Créatine Kre-Alkalyn</h3>
+        <p class="brand">EFX</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>20 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-15">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/cee_creatine-fotor-bg-remover-2025052122510.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Créatine éthyl ester</h3>
+        <p class="brand">Nutricost</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span>27 €</span>
+          
+        </p>
+        <button class="btn-add-cart" data-modal="modal-creatine-16">🛒Ajouter au panier</button>
+      </div>
+  
+    </div>
+  </section>
+
+  <!-- Modales -->
+   <!-- BOUTON DANS LA FICHE PRODUIT -->
+<div class="product-modal" id="modal-creatine-1">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/creatine.png" alt="Micronised creatine" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Micronised creatine</h2>
+        <div class="promo-banner">-59% de réduction</div>
+        <p class="product-price">Prix : 29,99 €</p>
+
+        <div class="form-group">
+          <label for="flavor-1">Parfum :</label>
+          <select id="flavor-1">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-2">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/creapure_poudre-fotor-bg-remover-20250521205329.png" alt="Creatine creapure" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Creatine creapure</h2>
+        <div class="promo-banner">-55% de réduction</div>
+        <p class="product-price">Prix : 90 €</p>
+
+        <div class="form-group">
+          <label for="flavor-2">Parfum :</label>
+          <select id="flavor-2">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-3">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/creatine_3000-fotor-bg-remover-2025052120572.png" alt="Creatine 3000" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Creatine 3000</h2>
+        <div class="promo-banner">-20% de réduction</div>
+        <p class="product-price">Prix : 12,79 €</p>
+
+        <div class="form-group">
+          <label for="flavor-3">Parfum :</label>
+          <select id="flavor-3">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-4">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/creatine_collagen-fotor-bg-remover-20250521205814.png" alt="Harlo 3-in-1 Performance Hydration Drink Mix" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Harlo 3-in-1 Performance Hydration Drink Mix</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 42 €</p>
+
+        <div class="form-group">
+          <label for="flavor-4">Parfum :</label>
+          <select id="flavor-4">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-5">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/creatine_gummies-fotor-bg-remover-20250521205910.png" alt="Creatine gummies" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Creatine gummies</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 12 €</p>
+
+        <div class="form-group">
+          <label for="flavor-5">Parfum :</label>
+          <select id="flavor-5">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-6">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/creatine_500g-fotor-bg-remover-2025052121141.png" alt="Creatine monohydrate" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Creatine monohydrate</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 24 €</p>
+
+        <div class="form-group">
+          <label for="flavor-6">Parfum :</label>
+          <select id="flavor-6">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-7">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/creatine_malate-fotor-bg-remover-2025052121013.png" alt="Tri-creatine malate" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Tri-creatine malate</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 29,90</p>
+
+        <div class="form-group">
+          <label for="flavor-7">Parfum :</label>
+          <select id="flavor-7">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-8">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/creatine_vegan-fotor-bg-remover-2025052121101.png" alt="Creatine monohydrate" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Creatine monohydrate</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 9,95 €</p>
+
+        <div class="form-group">
+          <label for="flavor-8">Parfum :</label>
+          <select id="flavor-8">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-9">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/Creatine-Nitrate-pd-1-fotor-bg-remover-20250521211058.png" alt="Creatine nitrate" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Creatine nitrate</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 17,50 €</p>
+
+        <div class="form-group">
+          <label for="flavor-9">Parfum :</label>
+          <select id="flavor-9">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-10">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/creatineHcl-fotor-bg-remover-2025052121349.png" alt="Creatine hcl" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Creatine hcl</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 23 €</p>
+
+        <div class="form-group">
+          <label for="flavor-10">Parfum :</label>
+          <select id="flavor-10">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-11">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/creatine_nutripure-fotor-bg-remover-20250521214056.png" alt="Creatine creapure" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Creatine creapure</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 16,90 €</p>
+
+        <div class="form-group">
+          <label for="flavor-11">Parfum :</label>
+          <select id="flavor-11">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-12">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/platinium_creatine-fotor-bg-remover-20250521214428.png" alt="100% creatine monohydrate" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>100% creatine monohydrate</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 26 €</p>
+
+        <div class="form-group">
+          <label for="flavor-12">Parfum :</label>
+          <select id="flavor-12">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-13">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/monohydrate_creatine_one_raw-fotor-bg-remover-20250521215732.png" alt="créatine ONE RAW" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>créatine ONE RAW</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 27,95 €</p>
+
+        <div class="form-group">
+          <label for="flavor-13">Parfum :</label>
+          <select id="flavor-13">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-14">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/citrate_creatine-fotor-bg-remover-2025052121543.png" alt="Creatine citrate" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Creatine citrate</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 29,99 €</p>
+
+        <div class="form-group">
+          <label for="flavor-14">Parfum :</label>
+          <select id="flavor-14">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-15">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/kre-alkalyn-fotor-bg-remover-2025052122117.png" alt="Créatine Kre-Alkalyn" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Créatine Kre-Alkalyn</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 20 €</p>
+
+        <div class="form-group">
+          <label for="flavor-15">Parfum :</label>
+          <select id="flavor-15">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-modal" id="modal-creatine-16">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/cee_creatine-fotor-bg-remover-2025052122510.png" alt="Créatine éthyl ester" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Créatine éthyl ester</h2>
+        <div class="promo-banner">-16% de réduction</div>
+        <p class="product-price">Prix : 27 €</p>
+
+        <div class="form-group">
+          <label for="flavor-16">Parfum :</label>
+          <select id="flavor-16">
+            <option>Nature</option>
+            <option>Citron</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité :</label>
+          <div class="quantity-wrapper">
+            <button class="qty-btn decrease">-</button>
+            <input type="text" class="qty-input" value="1">
+            <button class="qty-btn increase">+</button>
+          </div>
+        </div>
+
+        <button class="modal-add-cart">Ajouter au panier</button>
+
+        <div class="delivery-info">
+          Livraison gratuite dès 49€ d’achat.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+ <!-- Footer -->
+ <footer class="footer">
+    <p>&copy; 2025 SportSupps - Tous droits réservés.</p>
+  </footer>  
+
+  <script src="js/script.js"></script>
+</body>
+</html>

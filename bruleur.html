@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.min.css">
+  <link rel="stylesheet" href="styles/bruleur.css">
+<meta name="description" content="SportSupps - Vente de compléments alimentaires pour sportifs">
+<meta name="author" content="Ton Nom ou Entreprise">
+
+  <title>SportSupps - Compléments Alimentaires</title>
+ 
+
+  
+ 
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1 class="logo">SportSupps</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="search-container">
+        <img src="images/recherche.png" alt="Recherche" class="search-icon" id="toggleSearch">
+        <input type="text" placeholder="Recherche..." class="search-input hidden" id="searchInput">
+      </div>
+      <img src="images/utilisateur_2.png" alt="S'identifier" class="avatar-login" id="loginAvatar">
+
+      <button class="btn-cart">🛒</button>
+    </div>
+  </header>
+
+  <!-- Boîte de dialogue Connexion/Inscription -->
+  <!-- Modal Connexion -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-modal-content">
+      <span class="close-login" id="closeLogin">&times;</span>
+      <h2>Connexion</h2>
+      <form>
+        <input type="text" placeholder="Nom d'utilisateur" required>
+        <input type="password" placeholder="Mot de passe" required>
+        <button type="submit">Se connecter</button>
+      </form>
+      <p class="signup-link">Pas encore de compte ? <a href="#" id="showSignup">S'inscrire</a></p>
+    </div>
+  </div>
+
+  <!-- Modal Inscription -->
+  <div class="signup-modal" id="signupModal">
+    <div class="signup-content">
+      <span class="close-btn" id="closeSignup">&times;</span>
+      <h2>CRÉER UN COMPTE</h2>
+      <form id="signupForm">
+        <div class="row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" name="prenom" placeholder="ex: John" required>
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" name="nom" placeholder="ex: Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="ex: john.smith@mail.com" required>
+        </div>
+        <div class="form-group password-group">
+          <label>Mot de passe</label>
+          <input type="password" name="password" id="password" required>
+          <span class="toggle-password" onclick="togglePasswordVisibility('password', this)">👁️</span>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Enregistrer</button>
+          <a href="#" class="btn-link" id="showLogin">← Retour</a>
+
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section class="products-section">
+    <div class="product-grid">
+      
+      <div class="product-card">
+        <span class="badge-discount">-59%</span>
+        <img src="images/mega_burner-fotor-bg-remover-20250422193649.png" alt="Maltesers Hi-Protein Powder" class="product-img">
+        <h3>Mega burner</h3>
+        <p class="brand">BioTech USA</p>
+        <div class="stars">★★★★★</div>
+        <p class="price">
+          <span class="old-price">24,90 €</span>
+          <span class="new-price">9,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-megaburner">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-55%</span>
+        <img src="images/cafe_fat_burner-fotor-bg-remover-20250422191652.png" alt="Mars Hi-Protein Powder" class="product-img">
+        <h3>SkinnyLove </h3>
+        <p class="brand"> Lombardia Vita</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">24,90 €</span>
+          <span class="new-price">10,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-skinnylove">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-20%</span>
+        <img src="images/ripped_max-fotor-bg-remover-20250422192752.png" alt="100% Whey Pro" class="product-img">
+        <h3>Ripped max</h3>
+        <p class="brand">Eatfit</p>
+        <div class="stars">☆☆☆☆☆</div>
+        <p class="price">À partir de <span class="new-price">31,92 €</span></p>
+        <button class="btn-add-cart" data-modal="modal-rippedmax">🛒Ajouter au panier</button>
+      </div>
+  
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/muscletech-fat-burner-supplement-1000x1000-fotor-bg-remover-20250422192554.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Hydroxycute</h3>
+        <p class="brand">MuscleTech</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">59,99 €</span>
+          <span class="new-price">49,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-hydroxycut">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/stim_free-fotor-bg-remover-20250422193255.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Stim free burner</h3>
+        <p class="brand">Scitech</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">27,97 €</span>
+          <span class="new-price">20,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-stimfree">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/Optimum-Nutrition-Thermo-Cuts---100-caps-fotor-bg-remover-2025042219299.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Thermo-cuts</h3>
+        <p class="brand">Optimun nutrition</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">59,99 €</span>
+          <span class="new-price">49,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-thermocuts">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/good_detox-fotor-bg-remover-20250422191947.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Good detox</h3>
+        <p class="brand">Lashilé</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">59,99 €</span>
+          <span class="new-price">49,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-gooddetox">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/good_diet-fotor-bg-remover-20250422192044.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Good diète </h3>
+        <p class="brand">Lashilé</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">59,99 €</span>
+          <span class="new-price">49,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-gooddiet">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/wandernana-extrem-burn-infusion-brule-graisse-peche-sachet-100g.png-fotor-bg-remover-20250422194949.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Extrem burn</h3>
+        <p class="brand">WN</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">59,99 €</span>
+          <span class="new-price">49,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-extremburn">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/thermogenic-fotor-bg-remover-20250422195127.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Thermogenic fat burner</h3>
+        <p class="brand">Brazilian lean</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">59,99 €</span>
+          <span class="new-price">49,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-thermogenic">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/thermo_speed-fotor-bg-remover-20250422195323.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Thermo speed</h3>
+        <p class="brand">Olimp</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">59,99 €</span>
+          <span class="new-price">49,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-thermospeed">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/ripper-fotor-bg-remover-20250422193052.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>The ripper!</h3>
+        <p class="brand">JNX Sports</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">59,99 €</span>
+          <span class="new-price">49,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-ripper">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/juvamine-fotor-bg-remover-20250422192437.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Brûle graisse</h3>
+        <p class="brand">Juvamine</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">59,99 €</span>
+          <span class="new-price">49,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-juvamine">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/xt_burner-fotor-bg-remover-202504222028.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Burn XT Max  </h3>
+        <p class="brand"> Jacked Factory</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">59,99 €</span>
+          <span class="new-price">49,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-burnxt">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/women_fat_burner-fotor-bg-remover-2025042220431.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Women's night time fat burner </h3>
+        <p class="brand">Havasu</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">59,99 €</span>
+          <span class="new-price">49,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-womenfatburner">🛒Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <span class="badge-discount">-16%</span>
+        <img src="images/pooder_fat-fotor-bg-remover-202504222037.png" alt="Advanced Whey Protein" class="product-img">
+        <h3>Fat burner powder</h3>
+        <p class="brand">Riffway</p>
+        <div class="stars">★★★★☆</div>
+        <p class="price">
+          <span class="old-price">59,99 €</span>
+          <span class="new-price">49,99 €</span>
+        </p>
+        <button class="btn-add-cart" data-modal="modal-fatburnerpowder">🛒Ajouter au panier</button>
+      </div>
+  
+    </div>
+  </section>
+
+  <!-- Modales cachées pour chaque produit -->
+  <div class="product-modal" id="modal-megaburner">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div class="modal-body">
+        <div class="modal-left">
+          <img src="images/mega_burner-fotor-bg-remover-20250422193649.png" class="modal-img">
+        </div>
+        <div class="modal-right">
+          <h2>Mega Burner</h2>
+          <div class="promo-banner">Remise spéciale</div>
+          <p class="product-price">Prix : <span class="dynamic-price">9,99 €</span></p>
+          <div class="form-group">
+            <label>Format</label>
+            <select>
+              <option>60 gélules</option>
+            </select>
+          </div>
+          <div class="quantity-wrapper">
+            <button class="qty-btn">-</button>
+            <input class="qty-input" value="1">
+            <button class="qty-btn">+</button>
+          </div>
+          <button class="modal-add-cart"">🛒 Ajouter au panier</button>
+          <div class="delivery-info">Livraison gratuite dès 49€</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ✅ SkinnyLove -->
+  <div class="product-modal" id="modal-skinnylove">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div class="modal-body">
+        <div class="modal-left">
+          <img src="images/cafe_fat_burner-fotor-bg-remover-20250422191652.png" class="modal-img">
+        </div>
+        <div class="modal-right">
+          <h2>SkinnyLove</h2>
+          <div class="promo-banner">Café brûle-graisse</div>
+          <p class="product-price">Prix : <span class="dynamic-price">10,99 €</span></p>
+          <div class="form-group">
+            <label>Format</label>
+            <select>
+              <option>175 g</option>
+            </select>
+          </div>
+          <div class="quantity-wrapper">
+            <button class="qty-btn">-</button>
+            <input class="qty-input" value="1">
+            <button class="qty-btn">+</button>
+          </div>
+          <button class="modal-add-cart">🛒 Ajouter au panier</button>
+          <div class="delivery-info">Livraison gratuite dès 49€</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ✅ Ripped Max -->
+  <div class="product-modal" id="modal-rippedmax">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div class="modal-body">
+        <div class="modal-left">
+          <img src="images/ripped_max-fotor-bg-remover-20250422192752.png" class="modal-img">
+        </div>
+        <div class="modal-right">
+          <h2>Ripped Max</h2>
+          <div class="promo-banner">Brûleur de graisse puissant</div>
+          <p class="product-price">Prix : <span class="dynamic-price">31,92 €</span></p>
+          <div class="form-group">
+            <label>Format</label>
+            <select>
+              <option>120 gélules</option>
+            </select>
+          </div>
+          <div class="quantity-wrapper">
+            <button class="qty-btn">-</button>
+            <input class="qty-input" value="1">
+            <button class="qty-btn">+</button>
+          </div>
+          <button class="modal-add-cart">🛒 Ajouter au panier</button>
+          <div class="delivery-info">Livraison gratuite dès 49€</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ✅ Hydroxycut -->
+  <div class="product-modal" id="modal-hydroxycut">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div class="modal-body">
+        <div class="modal-left">
+          <img src="images/muscletech-fat-burner-supplement-1000x1000-fotor-bg-remover-20250422192554.png" class="modal-img">
+        </div>
+        <div class="modal-right">
+          <h2>Hydroxycut</h2>
+          <div class="promo-banner">Formule thermogénique</div>
+          <p class="product-price">Prix : <span class="dynamic-price">49,99 €</span></p>
+          <div class="form-group">
+            <label>Format</label>
+            <select>
+              <option>100 capsules</option>
+            </select>
+          </div>
+          <div class="quantity-wrapper">
+            <button class="qty-btn">-</button>
+            <input class="qty-input" value="1">
+            <button class="qty-btn">+</button>
+          </div>
+          <button class="modal-add-cart">🛒 Ajouter au panier</button>
+          <div class="delivery-info">Livraison gratuite dès 49€</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- ✅ Stim Free Burner -->
+<div class="product-modal" id="modal-stimfree">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/stim_free-fotor-bg-remover-20250422193255.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Stim Free Burner</h2>
+        <div class="promo-banner">Sans caféine</div>
+        <p class="product-price">Prix : <span class="dynamic-price">20,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select>
+            <option>90 gélules</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- ✅ Thermo-Cuts -->
+<div class="product-modal" id="modal-thermocuts">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/Optimum-Nutrition-Thermo-Cuts---100-caps-fotor-bg-remover-2025042219299.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Thermo-Cuts</h2>
+        <div class="promo-banner">Brûleur de graisse avancé</div>
+        <p class="product-price">Prix : <span class="dynamic-price">49,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select>
+            <option>100 capsules</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Good Detox -->
+<div class="product-modal" id="modal-gooddetox">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/good_detox-fotor-bg-remover-20250422191947.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Good Detox</h2>
+        <div class="promo-banner">Détox minceur naturelle</div>
+        <p class="product-price">Prix : <span class="dynamic-price">49,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select>
+            <option>60 gummies</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Good Diète -->
+<div class="product-modal" id="modal-gooddiet">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/good_diet-fotor-bg-remover-20250422192044.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Good Diète</h2>
+        <div class="promo-banner">Brûle-graisse coupe-faim</div>
+        <p class="product-price">Prix : <span class="dynamic-price">49,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select>
+            <option>60 gummies</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Extrem Burn -->
+<div class="product-modal" id="modal-extremburn">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/wandernana-extrem-burn-infusion-brule-graisse-peche-sachet-100g.png-fotor-bg-remover-20250422194949.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Extrem Burn</h2>
+        <div class="promo-banner">Infusion brûle-graisse</div>
+        <p class="product-price">Prix : <span class="dynamic-price">49,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select>
+            <option>100 g (sachet)</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Thermogenic Fat Burner -->
+<div class="product-modal" id="modal-thermogenic">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/thermogenic-fotor-bg-remover-20250422195127.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Thermogenic Fat Burner</h2>
+        <div class="promo-banner">Formule Brésilienne puissante</div>
+        <p class="product-price">Prix : <span class="dynamic-price">49,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select>
+            <option>60 capsules</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Thermo Speed -->
+<div class="product-modal" id="modal-thermospeed">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/thermo_speed-fotor-bg-remover-20250422195323.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Thermo Speed</h2>
+        <div class="promo-banner">Activation métabolique rapide</div>
+        <p class="product-price">Prix : <span class="dynamic-price">49,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select>
+            <option>60 capsules</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ The Ripper! -->
+<div class="product-modal" id="modal-ripper">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/ripper-fotor-bg-remover-20250422193052.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>The Ripper!</h2>
+        <div class="promo-banner">Brûleur thermogénique explosif</div>
+        <p class="product-price">Prix : <span class="dynamic-price">49,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select>
+            <option>150 g (poudre)</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Juvamine Brûle Graisse -->
+<div class="product-modal" id="modal-juvamine">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/juvamine-fotor-bg-remover-20250422192437.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Brûle Graisse</h2>
+        <div class="promo-banner">Formule naturelle Juvamine</div>
+        <p class="product-price">Prix : <span class="dynamic-price">49,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select>
+            <option>60 comprimés</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Burn XT Max -->
+<div class="product-modal" id="modal-burnxt">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/xt_burner-fotor-bg-remover-202504222028.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Burn XT Max</h2>
+        <div class="promo-banner">Formule thermogénique extrême</div>
+        <p class="product-price">Prix : <span class="dynamic-price">49,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select>
+            <option>90 capsules</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Women's Night Time Fat Burner -->
+<div class="product-modal" id="modal-womenfatburner">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/women_fat_burner-fotor-bg-remover-2025042220431.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Women's Night Time Fat Burner</h2>
+        <div class="promo-banner">Action nocturne sans stimulants</div>
+        <p class="product-price">Prix : <span class="dynamic-price">49,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select>
+            <option>60 capsules</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Fat Burner Powder -->
+<div class="product-modal" id="modal-fatburnerpowder">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <img src="images/pooder_fat-fotor-bg-remover-202504222037.png" class="modal-img">
+      </div>
+      <div class="modal-right">
+        <h2>Fat Burner Powder</h2>
+        <div class="promo-banner">Brûle-graisse en poudre pratique</div>
+        <p class="product-price">Prix : <span class="dynamic-price">49,99 €</span></p>
+        <div class="form-group">
+          <label>Format</label>
+          <select>
+            <option>200 g (poudre)</option>
+          </select>
+        </div>
+        <div class="quantity-wrapper">
+          <button class="qty-btn">-</button>
+          <input class="qty-input" value="1">
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="modal-add-cart">🛒 Ajouter au panier</button>
+        <div class="delivery-info">Livraison gratuite dès 49€</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+ <!-- Footer -->
+ <footer class="footer">
+    <p>&copy; 2025 SportSupps - Tous droits réservés.</p>
+  </footer>  
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js"></script>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
